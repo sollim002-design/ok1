@@ -419,6 +419,14 @@ html{scroll-behavior:smooth;}
 .collab-mode .portfolio-row{padding:0;}
 .collab-mode .portfolio-item.pending{width:100px;height:100px;font-size:11px;}
 
+/* 내부 제작진: 같은 행의 직책·이름·약력·링크 시작 위치 정렬 */
+#internal-portfolio .collab-card{text-align:left;min-width:0;}
+#internal-portfolio .collab-role{line-height:1.6;min-height:3.2em;}
+@supports (grid-template-rows:subgrid){
+  #internal-portfolio .collab-card{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;}
+  #internal-portfolio .collab-role{min-height:0;}
+}
+
 /* ================= 환불 정책: 제목/내용 아코디언 ================= */
 .refund-accordion{display:flex;flex-direction:column;gap:10px;}
 .refund-item{
@@ -474,7 +482,7 @@ html{scroll-behavior:smooth;}
   <div class="hero-inner">
     <span class="hero-badge" id="hero-badge">접수중</span>
     <h1 id="hero-title">이루시온 작가</h1>
-    <p id="hero-desc">찐올인원 녹음·디렉·튠·믹스·일러·MV·발매·레슨<br>함께 좋은 음악을 만들어주셔서 감사합니다.<br>❤ KIYOLiVE　❤ GreyMusicStudio</p>
+    <p id="hero-desc">찐올인원 녹음·디렉·튠·믹스·일러·MV·발매·레슨<br>함께 좋은 음악을 만들어주셔서 감사합니다.<br>❤ GreyMusicStudio</p>
     <div class="hero-tags" id="hero-tags"><span class="hero-tag">보컬믹싱</span><span class="hero-tag">에디팅</span><span class="hero-tag">커버곡</span><span class="hero-tag">화음</span></div>
   </div>
 </header>
@@ -657,6 +665,19 @@ Plug-ins: UAD, Waves, Plugin alliance, izotope, Slate digital, Sonnox, Fabfilter
   <div class="section-sub">음악 제작과 프로젝트 진행을 함께하는 내부 제작진입니다.<br>작업의 구성과 필요한 전문 분야에 따라 참여합니다.</div>
   <div class="collab-grid">
     <div class="collab-card">
+      <div class="collab-role">GreyMusicStudio 대표 · 믹스 엔지니어 · 보컬 디렉팅</div>
+      <div class="collab-name">GreyKim</div>
+      <div class="collab-sub-label">약력</div>
+        <ul class="collab-bio">
+          <li>약력을 입력해주세요</li>
+          <li>약력을 입력해주세요</li>
+          <li>약력을 입력해주세요</li>
+        </ul>
+      <div class="collab-mode active">
+        <a class="collab-link-btn" href="https://artmug.kr/index.php?channel=view&amp;uid=30624" target="_blank" rel="noopener">아트머그 페이지 바로가기 →</a>
+      </div>
+    </div>
+    <div class="collab-card">
       <div class="collab-role">프로듀서 · 작곡·편곡</div>
       <div class="collab-name">$온니</div>
       <div class="collab-sub-label">약력</div>
@@ -672,19 +693,6 @@ Plug-ins: UAD, Waves, Plugin alliance, izotope, Slate digital, Sonnox, Fabfilter
     <div class="collab-card">
       <div class="collab-role">프로젝트 매니저(PM)</div>
       <div class="collab-name">Mr.SolLim</div>
-      <div class="collab-sub-label">약력</div>
-        <ul class="collab-bio">
-          <li>약력을 입력해주세요</li>
-          <li>약력을 입력해주세요</li>
-          <li>약력을 입력해주세요</li>
-        </ul>
-      <div class="collab-mode active">
-        <a class="collab-link-btn" href="#" target="_blank" rel="noopener">아트머그 페이지 바로가기 →</a>
-      </div>
-    </div>
-    <div class="collab-card">
-      <div class="collab-role">GreyMusicStudio 대표 · 믹스 엔지니어 · 보컬 디렉팅</div>
-      <div class="collab-name">GreyKim</div>
       <div class="collab-sub-label">약력</div>
         <ul class="collab-bio">
           <li>약력을 입력해주세요</li>
