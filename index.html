@@ -102,8 +102,9 @@ img,video,iframe{max-width:100%;display:block;-webkit-user-drag:none;user-drag:n
   display:flex;align-items:center;justify-content:center;
 }
 .section-icon::before{content:'★';}
-.section-title{font-family:'Griun','Paperozi',cursive;font-size:26px;font-weight:700;color:var(--black);letter-spacing:-.2px;}
+.section-title,.usage-flow-title{font-family:'Griun','Paperozi',cursive;font-size:26px;font-weight:700;color:var(--black);letter-spacing:-.2px;}
 .section-sub{font-size:16px;color:var(--sub);margin:-12px 0 18px 20px;}
+#apply-guide .section-sub{margin-bottom:18px;}
 
 /* ================= 상단 배너 ================= */
 .hero-banner{
@@ -169,12 +170,14 @@ img,video,iframe{max-width:100%;display:block;-webkit-user-drag:none;user-drag:n
   background:rgba(255,255,255,.65);border-radius:16px;overflow:hidden;border:1px solid rgba(208,45,121,.22);
   backdrop-filter:blur(6px);
 }
+#file-format{margin-bottom:18px;}
 .notice-card-head{
   padding:9px 18px;font-size:14px;font-weight:800;color:var(--mint-deep);
   background:rgba(201,182,234,.22);text-align:left;
 }
 .notice-line{margin-bottom:8px;}
 .notice-line:last-child{margin-bottom:0;}
+.file-format-warning{font-weight:800;color:var(--mint-deep);}
 .notice-card-body{
   padding:11px 18px;font-size:14px;color:var(--ink);line-height:1.8;text-align:left;
 }
@@ -183,24 +186,57 @@ img,video,iframe{max-width:100%;display:block;-webkit-user-drag:none;user-drag:n
 }
 
 /* ================= 이용 순서 플로우 ================= */
-.usage-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;}
+.usage-flow-title{text-align:center;}
+.usage-flow-tags{display:grid;gap:8px;margin-top:18px;}
+.usage-flow-tags .hero-tags{justify-content:center;}
+.usage-flow{
+  --step-gap:26px;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--step-gap);
+  max-width:650px;margin:20px auto 0;padding:0;list-style:none;
+}
 .usage-flow-step{
+  position:relative;min-width:0;
   display:flex;flex-direction:column;align-items:center;gap:4px;
   background:rgba(255,255,255,.7);border:1.5px solid rgba(208,45,121,.28);border-radius:16px;
-  padding:12px 18px;min-width:96px;text-align:center;box-shadow:0 8px 18px -12px rgba(208,45,121,.35);
+  padding:12px 6px;text-align:center;line-height:1.4;box-shadow:0 8px 18px -12px rgba(208,45,121,.35);
 }
 .usage-flow-step .num{
   width:22px;height:22px;border-radius:50%;background:var(--mint-sky);color:#fff;
   font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;
 }
-.usage-flow-step .label{font-size:13.5px;font-weight:800;color:var(--mint-deep);white-space:nowrap;}
-.usage-flow-step .sub{font-size:11px;color:var(--sub);white-space:nowrap;}
-.usage-flow-arrow{color:var(--mint-sky);font-size:18px;font-weight:800;flex:0 0 auto;}
+.usage-flow-step .label{font-size:13.5px;font-weight:800;color:var(--mint-deep);}
+.usage-flow-step .sub{font-size:11px;color:var(--sub);}
+.usage-flow-step:not(:last-child)::after{
+  content:'→' / '';position:absolute;top:50%;left:calc(100% + 1px);transform:translateY(-50%);
+  width:var(--step-gap);color:var(--mint-sky);font-size:18px;font-weight:800;
+}
+.usage-flow-icon{position:relative;display:block;width:24px;height:24px;color:var(--mint-deep);}
+.usage-flow-icon::before,.usage-flow-icon::after{content:'';position:absolute;}
+.usage-flow-icon--inquiry::before{inset:3px 2px 6px;border:2px solid;border-radius:5px;}
+.usage-flow-icon--inquiry::after{
+  left:6px;bottom:4px;width:6px;height:6px;border-left:2px solid;border-bottom:2px solid;
+  background:var(--cream);transform:skewY(-38deg);
+}
+.usage-flow-icon--order::before{inset:2px 5px;border:2px solid;border-radius:3px;}
+.usage-flow-icon--order::after{left:9px;top:8px;width:6px;height:2px;background:currentColor;box-shadow:0 4px;}
+.usage-flow-icon--deposit::before{inset:4px 2px;border:2px solid;border-radius:4px;}
+.usage-flow-icon--deposit::after{inset:9px 3px auto;height:2px;background:currentColor;}
+.usage-flow-icon--work::before{
+  top:3px;left:5px;width:2px;height:18px;border-radius:1px;background:currentColor;box-shadow:6px 0,12px 0;
+}
+.usage-flow-icon--work::after{
+  top:7px;left:3px;width:6px;height:2px;border-radius:1px;background:currentColor;box-shadow:6px 6px,12px -2px;
+}
+.usage-flow-icon--complete::before{inset:2px;border:2px solid;border-radius:50%;}
+.usage-flow-icon--complete::after{
+  top:8px;left:7px;width:10px;height:6px;border-left:2px solid;border-bottom:2px solid;transform:rotate(-45deg);
+}
 @media (max-width:600px){
-  .usage-flow{gap:6px;}
-  .usage-flow-step{min-width:0;flex:1 1 auto;padding:10px 8px;}
-  .usage-flow-step .label{white-space:normal;font-size:12.5px;}
-  .usage-flow-arrow{transform:rotate(90deg);}
+  .usage-flow{--step-gap:18px;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:1fr;max-width:360px;}
+  .usage-flow-step{grid-column:span 2;padding:10px 4px;}
+  .usage-flow-step:nth-child(4){grid-column:2 / span 2;}
+  .usage-flow-step:nth-child(3)::after{display:none;}
+  .usage-flow-step .label{font-size:12.5px;}
 }
 
 /* ================= 신청 방법 안내: 미니 입력형 양식 ================= */
@@ -476,7 +512,7 @@ html{scroll-behavior:smooth;}
 <div class="page">
 
 <!-- ============ 1. 프로필 ============ -->
-<div class="hero-banner"><img src="./이루시온_배너.jpg" alt="이루시온 - 보컬&믹스 전문가 - 가심비 믹스 커미션" loading="lazy"></div>
+<div class="hero-banner"><img src="./이루시온_배너.png" alt="이루시온 - 보컬&믹스 전문가 - 가심비 믹스 커미션" loading="lazy"></div>
 <header class="hero" id="hero">
   <img class="hero-profile" src="./프로필사진.png" alt="프로필">
   <div class="hero-inner">
@@ -714,23 +750,19 @@ Plug-ins: UAD, Waves, Plugin alliance, izotope, Slate digital, Sonnox, Fabfilter
   </div>
 </section>
 
-<!-- ============ 3-2. 파일 형식 ============ -->
-<section class="section" id="file-format">
-  <div class="section-head"><div class="section-icon"></div><div class="section-title">파일 형식</div></div>
-  <div class="notice-card">
-    <div class="notice-card-head">꼭 지켜주시면 감사하겠습니다!! 음악 파일 아닌 형태는 받지 않습니다.</div>
+<!-- ============ 3-2. 신청 방법 안내 ============ -->
+<section class="section" id="apply-guide">
+  <div class="section-head"><div class="section-icon"></div><div class="section-title">신청 방법 안내</div></div>
+  <div class="section-sub">문의주실 때, 맡기실 서비스의 양식을 찾아 복붙하여 내용을 작성해서 보내주세요.<br>아직 미정인 부분이나 잘 모르겠는 내용은 비우고 보내주세요.</div>
+  <div class="notice-card" id="file-format">
+    <div class="notice-card-head">파일 형식</div>
     <div class="notice-card-body">
+      <div class="notice-line file-format-warning">꼭 지켜주시면 감사하겠습니다!! 음악 파일 아닌 형태는 받지 않습니다.</div>
       <div class="notice-line">INST & 원곡: Stereo, mp3</div>
       <div class="notice-line">녹음본: Mono / 48,000Hz / 24bit, WAV</div>
       <div class="notice-line">모든 파일은 INST에 맞춰 정리된 상태로 압축해 주세요.</div>
     </div>
   </div>
-</section>
-
-<!-- ============ 3-3. 신청 방법 안내 ============ -->
-<section class="section" id="apply-guide">
-  <div class="section-head"><div class="section-icon"></div><div class="section-title">신청 방법 안내</div></div>
-  <div class="section-sub">문의주실 때, 맡기실 서비스의 양식을 찾아 복붙하여 내용을 작성해서 보내주세요.<br>아직 미정인 부분이나 잘 모르겠는 내용은 비우고 보내주세요.</div>
   <div class="portfolio-tabs" id="apply-guide-tabs">
     <button type="button" class="tab-btn active" data-tab="cover">커버곡 패키지</button>
     <button type="button" class="tab-btn" data-tab="original">오리지널곡 패키지</button>
@@ -829,7 +861,7 @@ Plug-ins: UAD, Waves, Plugin alliance, izotope, Slate digital, Sonnox, Fabfilter
     <button type="button" class="tab-btn active" data-tab="커버곡">커버곡 패키지</button>
     <button type="button" class="tab-btn" data-tab="오리지널곡">오리지널곡 패키지</button>
     <button type="button" class="tab-btn" data-tab="레코딩디렉팅">레코딩·디렉팅</button>
-    <button type="button" class="tab-btn" data-tab="보컬가이드">보컬가이드</button>
+    <button type="button" class="tab-btn" data-tab="세션 보컬">세션 보컬</button>
   </div>
   <div id="process-panels">
 
@@ -915,8 +947,8 @@ Plug-ins: UAD, Waves, Plugin alliance, izotope, Slate digital, Sonnox, Fabfilter
       </div>
     </div>
 
-    <!-- 보컬가이드 -->
-    <div class="portfolio-panel" data-tab="보컬가이드">
+    <!-- 세션 보컬 -->
+    <div class="portfolio-panel" data-tab="세션 보컬">
       <div class="notice-list">
         <div class="notice-card">
           <div class="notice-card-head">1. 문의 및 곡 정보 확인</div>
@@ -958,75 +990,69 @@ Plug-ins: UAD, Waves, Plugin alliance, izotope, Slate digital, Sonnox, Fabfilter
   </div>
   <div id="period-panels">
     <div class="portfolio-panel active" data-tab="p0">
-      <div class="notice-list">
-    <div class="notice-card">
-      <div class="notice-card-head">음원 작업 — 영업일 기준</div>
-      <div class="notice-card-body"><table class="period-table"><thead><tr><th>작업 종류</th><th>예상 소요 기간</th></tr></thead><tbody><tr><td>에디팅·튠 — 메인 보컬 1파트</td><td>1~2일</td></tr><tr><td>에디팅·튠 — 추가 파트·다인 보컬</td><td>2~5일</td></tr><tr><td>인공 화음 — Spot / Light</td><td>1~2일</td></tr><tr><td>인공 화음 — Standard / Premium</td><td>2~4일</td></tr><tr><td>믹스 — INST + 보컬 1인</td><td>1~2일</td></tr><tr><td>믹스 — 다인 보컬·합창곡</td><td>1~5일</td></tr><tr><td>멀티트랙 믹스</td><td>3~7일</td></tr><tr><td>마스터링 단독</td><td>1~2일</td></tr><tr><td>커버곡 패키지 — Light</td><td>2~4일</td></tr><tr><td>커버곡 패키지 — Full</td><td>3~7일</td></tr><tr><td>세션 보컬 — 보컬 서포트 / 포인트 코러스</td><td>4~7일</td></tr><tr><td>세션 보컬 — 2화음 / 3화음 프로덕션</td><td>6~10일</td></tr><tr><td>라이브 AR 제작</td><td>2~5일</td></tr></tbody></table>
-        <div class="notice-line">※ 일반적인 1곡 분량 기준입니다. 곡 길이, 보컬 인원, 트랙 수, 에디팅 난도와 추가 옵션에 따라 달라질 수 있습니다.</div>
-        <div class="notice-line">※ 여러 작업을 함께 의뢰하실 경우, 전체 구성에 맞춰 통합 일정을 안내드립니다.</div>
-      </div>
-    </div>
-      </div>
+      <details class="refund-item">
+        <summary>음원 작업 — 영업일 기준</summary>
+        <div class="notice-card-body">
+          <table class="period-table"><thead><tr><th>작업 종류</th><th>예상 소요 기간</th></tr></thead><tbody><tr><td>에디팅·튠 — 메인 보컬 1파트</td><td>1~2일</td></tr><tr><td>에디팅·튠 — 추가 파트·다인 보컬</td><td>2~5일</td></tr><tr><td>인공 화음 — Spot / Light</td><td>1~2일</td></tr><tr><td>인공 화음 — Standard / Premium</td><td>2~4일</td></tr><tr><td>믹스 — INST + 보컬 1인</td><td>1~2일</td></tr><tr><td>믹스 — 다인 보컬·합창곡</td><td>1~5일</td></tr><tr><td>멀티트랙 믹스</td><td>3~7일</td></tr><tr><td>마스터링 단독</td><td>1~2일</td></tr><tr><td>커버곡 패키지 — Light</td><td>2~4일</td></tr><tr><td>커버곡 패키지 — Full</td><td>3~7일</td></tr><tr><td>세션 보컬 — 보컬 서포트 / 포인트 코러스</td><td>4~7일</td></tr><tr><td>세션 보컬 — 2화음 / 3화음 프로덕션</td><td>6~10일</td></tr><tr><td>라이브 AR 제작</td><td>2~5일</td></tr></tbody></table>
+          <div class="notice-line">※ 일반적인 1곡 분량 기준입니다. 곡 길이, 보컬 인원, 트랙 수, 에디팅 난도와 추가 옵션에 따라 달라질 수 있습니다.</div>
+          <div class="notice-line">※ 여러 작업을 함께 의뢰하실 경우, 전체 구성에 맞춰 통합 일정을 안내드립니다.</div>
+        </div>
+      </details>
     </div>
     <div class="portfolio-panel" data-tab="p1">
-      <div class="notice-list">
-    <div class="notice-card">
-      <div class="notice-card-head">레코딩·보컬 디렉팅</div>
-      <div class="notice-card-body">
-        <div class="notice-line">예약된 날짜에 선택하신 시간만큼 진행합니다.</div>
-        <div class="notice-line">녹음 이후 컴핑·에디팅·믹스 등의 후반 작업을 함께 의뢰하실 경우, 별도의 전달 일정을 안내드립니다.</div>
-      </div>
-    </div>
-      </div>
+      <details class="refund-item">
+        <summary>레코딩·보컬 디렉팅</summary>
+        <div class="notice-card-body">
+          <div class="notice-line">예약된 날짜에 선택하신 시간만큼 진행합니다.</div>
+          <div class="notice-line">녹음 이후 컴핑·에디팅·믹스 등의 후반 작업을 함께 의뢰하실 경우, 별도의 전달 일정을 안내드립니다.</div>
+        </div>
+      </details>
     </div>
     <div class="portfolio-panel" data-tab="p2">
-      <div class="notice-list">
-    <div class="notice-card">
-      <div class="notice-card-head">오리지널곡 패키지</div>
-      <div class="notice-card-body">
-        <div class="notice-line">여러 제작 단계가 포함되므로, 상담을 통해 단계별 일정과 최종 납품 예정일을 협의합니다.</div><table class="period-table"><thead><tr><th>패키지</th><th>예상 제작 기간</th></tr></thead><tbody><tr><td>음원 — 녹음 및 후반 작업</td><td>녹음 완료 후 2~3주</td></tr><tr><td>발매 — 작사·작곡·편곡 및 음원 제작, 자켓 등</td><td>6~10주</td></tr><tr><td>Light MV — 발매 패키지 및 MV 제작</td><td>8~12주</td></tr><tr><td>Premium MV — 발매 패키지 및 기획·상세 연출 MV 제작</td><td>12~16주</td></tr></tbody></table>
-        <div class="notice-line">※ 위 기간은 착수 후 최종 제작물 납품까지의 대략적인 범위이며, 주 단위 기간은 달력 기준입니다.</div>
-        <div class="notice-line">※ 녹음 일정, 단계별 시안 확인, 협업 작가 및 연주 세션 일정에 따라 달라질 수 있습니다.</div>
-        <div class="notice-line">※ 음원 발매일과 MV 공개일은 유통·심의 일정을 고려하여 별도로 협의합니다.</div>
-      </div>
-    </div>
-      </div>
+      <details class="refund-item">
+        <summary>오리지널곡 패키지</summary>
+        <div class="notice-card-body">
+          <div class="notice-line">여러 제작 단계가 포함되므로, 상담을 통해 단계별 일정과 최종 납품 예정일을 협의합니다.</div>
+          <table class="period-table"><thead><tr><th>패키지</th><th>예상 제작 기간</th></tr></thead><tbody><tr><td>음원 — 녹음 및 후반 작업</td><td>녹음 완료 후 2~3주</td></tr><tr><td>발매 — 작사·작곡·편곡 및 음원 제작, 자켓 등</td><td>6~10주</td></tr><tr><td>Light MV — 발매 패키지 및 MV 제작</td><td>8~12주</td></tr><tr><td>Premium MV — 발매 패키지 및 기획·상세 연출 MV 제작</td><td>12~16주</td></tr></tbody></table>
+          <div class="notice-line">※ 위 기간은 착수 후 최종 제작물 납품까지의 대략적인 범위이며, 주 단위 기간은 달력 기준입니다.</div>
+          <div class="notice-line">※ 녹음 일정, 단계별 시안 확인, 협업 작가 및 연주 세션 일정에 따라 달라질 수 있습니다.</div>
+          <div class="notice-line">※ 음원 발매일과 MV 공개일은 유통·심의 일정을 고려하여 별도로 협의합니다.</div>
+        </div>
+      </details>
     </div>
     <div class="portfolio-panel" data-tab="p3">
-      <div class="notice-list">
-    <div class="notice-card">
-      <div class="notice-card-head">빠른 마감 옵션</div>
-      <div class="notice-card-body">
-        <div class="notice-line">· 24시간 이내: 해당 음원 작업비의 <b>2.5배</b></div>
-        <div class="notice-line">· 3일 이내: 해당 음원 작업비의 <b>2배</b></div>
-        <div class="notice-line">· 5일 이내: 해당 음원 작업비의 <b>1.5배</b></div>
-        <div class="notice-line">빠른 마감은 <b>사전 상담 후 진행 가능한 작업에 한해 적용</b>됩니다.</div>
-        <div class="notice-line">결제와 필수 자료 전달이 완료되고, 협의한 빠른 마감 일정이 시작된 시점부터 계산합니다.</div>
-        <div class="notice-line">※ 빠른 마감 기간은 주말·공휴일을 포함한 실제 경과 시간 기준이며, <b>1차본 전달 기준</b>입니다.</div>
-        <div class="notice-line">※ 표시된 배율은 기본 작업비를 포함한 총금액 기준입니다.</div>
-        <div class="notice-line">※ 오리지널곡 패키지의 빠른 마감은 별도 문의 부탁드립니다.</div>
-      </div>
-    </div>
-      </div>
+      <details class="refund-item">
+        <summary>빠른 마감 옵션</summary>
+        <div class="notice-card-body">
+          <div class="notice-line">· 24시간 이내: 해당 음원 작업비의 <b>2.5배</b></div>
+          <div class="notice-line">· 3일 이내: 해당 음원 작업비의 <b>2배</b></div>
+          <div class="notice-line">· 5일 이내: 해당 음원 작업비의 <b>1.5배</b></div>
+          <div class="notice-line">빠른 마감은 <b>사전 상담 후 진행 가능한 작업에 한해 적용</b>됩니다.</div>
+          <div class="notice-line">결제와 필수 자료 전달이 완료되고, 협의한 빠른 마감 일정이 시작된 시점부터 계산합니다.</div>
+          <div class="notice-line">※ 빠른 마감 기간은 주말·공휴일을 포함한 실제 경과 시간 기준이며, <b>1차본 전달 기준</b>입니다.</div>
+          <div class="notice-line">※ 표시된 배율은 기본 작업비를 포함한 총금액 기준입니다.</div>
+          <div class="notice-line">※ 오리지널곡 패키지의 빠른 마감은 별도 문의 부탁드립니다.</div>
+        </div>
+      </details>
     </div>
   </div>
-  <div class="notice-list" style="margin-top:12px;">
-    <div class="notice-card">
-      <div class="notice-card-head">피드백 및 수정</div>
+  <div class="refund-accordion" style="margin-top:12px;">
+    <details class="refund-item">
+      <summary>피드백 및 수정</summary>
       <div class="notice-card-body">
         <div class="notice-line">음원 작업의 일반적인 수정은 <b>피드백 취합 후 영업일 기준 1~3일</b> 정도 소요됩니다.</div>
         <div class="notice-line">재녹음, 대규모 재편집, 화음 구성 변경 또는 곡·일러스트·영상 수정은 범위에 따라 별도 일정을 안내드립니다.</div>
         <div class="notice-line">피드백은 가능한 한 번에 정리하여 보내주세요.</div>
         <div class="notice-line">추가 자료나 답변이 늦어지는 경우, 이후 작업 및 전달 일정도 조정될 수 있습니다.</div>
       </div>
-    </div>
-    <div class="notice-card">
-      <div class="notice-card-head">작업 진행 순서</div>
+    </details>
+    <details class="refund-item">
+      <summary>작업 진행 순서</summary>
       <div class="notice-card-body">
         <div class="notice-line">확정된 전달일을 기준으로 일정을 운영하며, 당일 마감과 예약된 수정·빠른 마감 작업을 우선 배정합니다.</div>
         <div class="notice-line">안내드린 전달일 전에는 반복적인 마감 재촉을 삼가 부탁드립니다.</div>
       </div>
-    </div>
+    </details>
   </div>
 </section>
 
@@ -1420,22 +1446,44 @@ GreyMusicStudio의 모든 작업물은 저작권 및 작업자의 기술적 자�
   </div>
 </section>
 
-<!-- ============ 마무리: 해시태그 · 이용 순서 ============ -->
-<section class="section" id="closing-flow">
-  <div class="hero-tags" style="margin-top:16px;">
-    <span class="hero-tag">#보컬믹싱</span><span class="hero-tag">#믹싱</span><span class="hero-tag">#에디팅</span><span class="hero-tag">#커버곡</span><span class="hero-tag">#커버</span><span class="hero-tag">#화음</span><span class="hero-tag">#우타이테</span><span class="hero-tag">#쇼츠</span><span class="hero-tag">#당일마감</span>
-  </div>
-  <div class="section-sub" style="margin-top:18px;margin-bottom:-4px;">이용 순서</div>
-  <div class="usage-flow">
-    <div class="usage-flow-step"><div class="num">1</div><div class="label">문의</div><div class="sub">견적·일정 확인</div></div>
-    <div class="usage-flow-arrow">→</div>
-    <div class="usage-flow-step"><div class="num">2</div><div class="label">주문</div></div>
-    <div class="usage-flow-arrow">→</div>
-    <div class="usage-flow-step"><div class="num">3</div><div class="label">입금</div></div>
-    <div class="usage-flow-arrow">→</div>
-    <div class="usage-flow-step"><div class="num">4</div><div class="label">작업</div></div>
-    <div class="usage-flow-arrow">→</div>
-    <div class="usage-flow-step"><div class="num">5</div><div class="label">수령완료</div></div>
+<!-- ============ 마무리: 이용 순서 · 해시태그 ============ -->
+<section class="section" id="closing-flow" aria-labelledby="usage-flow-title">
+  <h2 class="usage-flow-title" id="usage-flow-title">이용 순서</h2>
+  <ol class="usage-flow" role="list">
+    <li class="usage-flow-step">
+      <span class="num" aria-hidden="true">1</span>
+      <span class="usage-flow-icon usage-flow-icon--inquiry" aria-hidden="true"></span>
+      <span class="label">문의</span>
+      <span class="sub">견적·일정 확인</span>
+    </li>
+    <li class="usage-flow-step">
+      <span class="num" aria-hidden="true">2</span>
+      <span class="usage-flow-icon usage-flow-icon--order" aria-hidden="true"></span>
+      <span class="label">주문</span>
+    </li>
+    <li class="usage-flow-step">
+      <span class="num" aria-hidden="true">3</span>
+      <span class="usage-flow-icon usage-flow-icon--deposit" aria-hidden="true"></span>
+      <span class="label">입금</span>
+    </li>
+    <li class="usage-flow-step">
+      <span class="num" aria-hidden="true">4</span>
+      <span class="usage-flow-icon usage-flow-icon--work" aria-hidden="true"></span>
+      <span class="label">작업</span>
+    </li>
+    <li class="usage-flow-step">
+      <span class="num" aria-hidden="true">5</span>
+      <span class="usage-flow-icon usage-flow-icon--complete" aria-hidden="true"></span>
+      <span class="label">수령완료</span>
+    </li>
+  </ol>
+  <div class="usage-flow-tags">
+    <div class="hero-tags">
+      <span class="hero-tag">#보컬믹싱</span><span class="hero-tag">#믹싱</span><span class="hero-tag">#에디팅</span><span class="hero-tag">#커버곡</span><span class="hero-tag">#커버</span>
+    </div>
+    <div class="hero-tags">
+      <span class="hero-tag">#화음</span><span class="hero-tag">#우타이테</span><span class="hero-tag">#쇼츠</span><span class="hero-tag">#당일마감</span>
+    </div>
   </div>
 </section>
 
